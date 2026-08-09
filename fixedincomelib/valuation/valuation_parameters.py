@@ -44,7 +44,7 @@ class ValuationParameters(ABC):
 
     @abstractmethod
     def get_valid_keys(self) -> set:
-        pass
+        raise NotImplementedError("Subclasses must define valid parameter keys.")
 
     def __getitem__(self, key: str):
         return self.vp_dict_[key.upper()]

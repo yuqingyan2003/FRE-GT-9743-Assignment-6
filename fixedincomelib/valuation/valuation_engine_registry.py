@@ -35,7 +35,7 @@ class ValuationEngineProductRegistry(Registry):
         
         vp = AnalyticValParam._vp_type
         if not valuation_parameters_collection.has_vp_type(AnalyticValParam._vp_type):
-            # TODO: if it is MC, then vp = MCParameter ...
+            # Only analytic valuation parameters are supported in this snapshot.
             vp = ''
 
         key = (model.model_type, product.product_type, vp)

@@ -30,7 +30,7 @@ class DataIdentifier(ABC):
     
     @abstractmethod
     def unit(self):
-        pass
+        raise NotImplementedError("Subclasses must define their market-data unit.")
 
 class DataIdentifierOvernightIndexFuture(DataIdentifier):
 
@@ -180,7 +180,7 @@ class DataIdentifierDataGeneric(DataIdentifier):
         super().__init__(data_label)
 
     def unit(self):
-        pass
+        return 1.0
 
 class DataIdentifierFXPair(DataIdentifier):
 

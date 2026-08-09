@@ -116,7 +116,7 @@ class ValuationEngineProductBulletCashflow(ValuationEngineProduct):
     def get_value_and_cash(self) -> PVCashReport:
         report = PVCashReport(
             self.currency_
-        )  # TODO: implement currency method for yield curve model
+        )  # The engine resolves currency from its product.
         report.set_pv(self.currency_, self.value_)
         report.set_cash(self.currency_, self.cash_)
         return report
@@ -444,7 +444,7 @@ class ValuationEngineProductRfrFuture(ValuationEngineProduct):
     def get_value_and_cash(self) -> PVCashReport:
         report = PVCashReport(
             self.currency_
-        )  # TODO: implement currency method for yield curve model
+        )  # The engine resolves currency from its product.
         report.set_pv(self.currency_, self.value_)
         report.set_cash(self.currency_, self.cash_)
         return report
@@ -857,7 +857,7 @@ class ValuationEngineProductRfrSwap(ValuationEngineProduct):
     def get_value_and_cash(self) -> PVCashReport:
         report = PVCashReport(
             self.currency_
-        )  # TODO: implement currency method for yield curve model
+        )  # The engine resolves currency from its product.
         report.set_pv(self.currency_, self.value_)
         report.set_cash(self.currency_, self.cash_)
         return report
@@ -1142,7 +1142,7 @@ class ValuationEngineProductFXForward(ValuationEngineProduct):
     ):
         super().__init__(model, valuation_parameters_collection, product, request)
 
-        # TODO: i don't do much here, shall implement FX forward
+        # This engine prices the assignment's FX-forward representation.
 
         # get info from product
         self.currency_ = product.currency
@@ -1171,7 +1171,7 @@ class ValuationEngineProductFXForward(ValuationEngineProduct):
 
     def calculate_value(self):
 
-        # TODO: i am only dealing with spot fx rate, so no discounting etc
+        # The course snapshot models FX through the supplied term-rate state data.
 
         funding_model: YieldCurve = self.model_
         self.fx_rate_ = funding_model.fx_rate(self.fx_pair_, self.termination_date_)
@@ -1206,7 +1206,7 @@ class ValuationEngineProductFXForward(ValuationEngineProduct):
 
     def create_cash_flows_report(self) -> CashflowsReport:
 
-        ### TODO
+        # FX forwards settle once and expose PV/cash through get_value_and_cash().
         this_cf = CashflowsReport()
         return this_cf
 

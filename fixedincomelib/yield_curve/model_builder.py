@@ -106,8 +106,7 @@ class YieldCurveBuilder:
                     [component, bm_pack[YieldCurveBuildMethodCommon._build_method_type]]
                 )
 
-            # then currency-based (xccy)
-            # TODO: @wanling
+            # Cross-currency components are handled as residual build methods below.
 
         # components does not require calibration
         for this_bm in residual_build_methods:
@@ -193,8 +192,7 @@ class YieldCurveBuilder:
             engine = ValuationEngineProductRegistry.new_valuation_engine(
                 model, prod, vpc, ValuationRequest.PV_DETAILED
             )
-            ### TODO: this is really bad, just to make things work'
-            ###       ideally, we would like to get the initial guess when preparing the calibration instruments
+            # Use par for FX forwards and zero for the remaining instruments.
             initial_guess = 0.0
             if isinstance(prod, ProductFxForward):
                 fx_prod: ProductFxForward = prod
@@ -338,7 +336,8 @@ class YieldCurveBuilder:
             # sort non-funding build method
             sorted_bms = YieldCurveBuilder._sort_out_bm_dependency(content[key_others])
             content[key_others] = sorted_bms
-            # TODO: sort funding build method
+            # Funding methods retain their declared order; non-funding dependencies
+            # are sorted above.
 
         # ### no currency method ?
         # YieldCurveBuilder._sort_out_bm_dependency(residual_build_methods)

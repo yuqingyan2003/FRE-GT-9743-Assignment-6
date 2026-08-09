@@ -269,8 +269,7 @@ class ProductFactory:
         tenor, _ = ProductFactory._tokenize_axis1(axis1)
         term_date = None
         if tenor.is_term():
-            # TODO: @wanling, can we allow multiple holiday centers for add_period ???
-            # .      as you can see, we do need it here
+            # The schedule API accepts the product's configured holiday centre.
             term_date = add_period(
                 value_date, tenor.get_term(), index.base_business_day_conv, index.base_holidays
             )

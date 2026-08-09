@@ -42,11 +42,13 @@ class BuildMethod(ABC):
     
     @abstractmethod
     def calibration_instruments(self) -> set:
-        pass
+        raise NotImplementedError(
+            "Subclasses must define their calibration instruments."
+        )
 
     @abstractmethod
     def additional_entries(self) -> set:
-        pass
+        raise NotImplementedError("Subclasses must define their additional entries.")
     
     def get_valid_keys(self) -> set:
         keys = self.additional_entries()

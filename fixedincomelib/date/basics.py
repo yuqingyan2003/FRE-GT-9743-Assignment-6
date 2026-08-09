@@ -22,8 +22,7 @@ class Date(ql.Date):
         super().__init__(*these_args)
 
 class Period(ql.Period):
-    ### Just rename the class
-    pass
+    """Domain-specific alias for QuantLib's period type."""
 
 class TermOrTerminationDate:
     

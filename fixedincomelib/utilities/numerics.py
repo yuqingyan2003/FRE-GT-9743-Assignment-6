@@ -54,19 +54,21 @@ class Interpolator1D(ABC):
 
     @abstractmethod
     def interpolate(self, x : float) -> float:
-        pass
+        raise NotImplementedError("Subclasses must implement interpolate().")
 
     @abstractmethod
     def integrate(self, start_x : float, end_x : float):
-        pass
+        raise NotImplementedError("Subclasses must implement integrate().")
 
     @abstractmethod
     def gradient_wrt_ordinate(self, x : float):
-        pass
+        raise NotImplementedError("Subclasses must implement gradient_wrt_ordinate().")
 
     @abstractmethod
     def gradient_of_integrated_value_wrt_ordinate(self, start_x : float, end_x : float):
-        pass
+        raise NotImplementedError(
+            "Subclasses must implement gradient_of_integrated_value_wrt_ordinate()."
+        )
     
     @property
     def axis1(self) -> np.ndarray:

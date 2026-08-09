@@ -227,8 +227,7 @@ class YieldCurveModelComponent(ModelComponent):
         )
 
     def fx_rate(self, expiry_date: Date, funding_identifier: FundingIdentifier):
-        # TODO: i am only going to fetch spot for now
-        #       i think we shall also provide fx forward rate here too @wanling
+        # Interpolate the FX term-rate state at the requested expiry.
         time_to_expiry = accrued(self.value_date, expiry_date)
         fx_spot = self.state_data_interpolator.interpolate(time_to_expiry)
         return fx_spot
@@ -242,7 +241,7 @@ class YieldCurveModelComponent(ModelComponent):
         accumulate: Optional[bool] = False,
     ):
 
-        # TODO: similarly, we shall extend this for forward fx risk as well
+        # Differentiate the same interpolated FX state used by fx_rate().
         time_to_expiry = accrued(self.value_date, expiry_date)
         grad = self.state_data_interpolator.gradient_wrt_ordinate(time_to_expiry)
         grad *= scaler

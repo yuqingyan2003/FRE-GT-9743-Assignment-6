@@ -174,11 +174,11 @@ class Model(metaclass=ABCMeta):
 
     @abstractmethod
     def serialize(self) -> dict:
-        pass
+        raise NotImplementedError("Subclasses must implement serialize().")
 
     @abstractclassmethod
     def deserialize(cls, input_dict : dict) -> 'Model':
-        pass
+        raise NotImplementedError("Subclasses must implement deserialize().")
 
 
     def resize_gradient(self, gradient: List[np.ndarray]):
@@ -218,8 +218,7 @@ class Model(metaclass=ABCMeta):
     
     @abstractmethod
     def risk_postprocess(self, grad : np.ndarray):
-        pass
+        raise NotImplementedError("Subclasses must implement risk_postprocess().")
 
         
-
 

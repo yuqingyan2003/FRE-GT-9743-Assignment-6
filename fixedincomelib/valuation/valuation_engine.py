@@ -67,19 +67,20 @@ class ValuationEngineProduct(ABC):
     def calculate_value(self):
         return
     
-    # this should be mandatory as well, @abstractmethod
-    # TODO
+    # Product engines must expose their first-order model risk.
     @abstractmethod
     def calculate_first_order_risk(self, gradient=None, scaler: float = 1.0, accumulate: bool = False) -> None:
         return
 
     @abstractmethod
     def create_cash_flows_report(self) -> CashflowsReport:
-        pass
+        raise NotImplementedError(
+            "Subclasses must implement create_cash_flows_report()."
+        )
 
     @abstractmethod
     def get_value_and_cash(self) -> PVCashReport:
-        pass
+        raise NotImplementedError("Subclasses must implement get_value_and_cash().")
     
     @classmethod
     def val_engine_type(cls) -> str:
@@ -95,7 +96,9 @@ class ValuationEngineProduct(ABC):
 
     # optional
     def grad_at_par(self) -> np.ndarray:
-        pass
+        raise NotImplementedError(
+            "This product does not support par-gradient calculation."
+        )
 
 class ValuationEngineAnalytics(ABC):
 
@@ -108,11 +111,11 @@ class ValuationEngineAnalytics(ABC):
 
     @abstractmethod
     def calculate_value(self) -> None:
-        pass
+        raise NotImplementedError("Subclasses must implement calculate_value().")
 
     @abstractmethod
     def calculate_risk(self, gradient : List[np.ndarray], scaler : Optional[float]=1., accumulate : Optional[bool]=False) -> None:
-        pass
+        raise NotImplementedError("Subclasses must implement calculate_risk().")
     
     def value(self) -> float:
-        pass
+        return self.value_

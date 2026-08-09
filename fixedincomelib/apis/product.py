@@ -177,7 +177,7 @@ def qfCreateProductRFRSwap(
     )
 
 
-## TODO: Implement qfCreateProductOvernightIndexBasisSwap
+## Overnight-index basis-swap factory
 
 
 def qfCreateProductOvernightIndexBasisSwap(

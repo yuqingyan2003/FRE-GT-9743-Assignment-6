@@ -470,7 +470,7 @@ class InterestRateStream(ProductPortfolio):
         for _, row in schedule.iterrows():
             if float_index:
                 if not is_on_index:
-                    # TODO : ibor
+                    # IBOR cashflows are outside this RFR-focused assignment.
                     raise Exception("NOT IMPLEMENTED")
                 else:
                     cf = ProductOvernightIndexCashflow(

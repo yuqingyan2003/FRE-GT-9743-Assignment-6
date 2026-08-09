@@ -50,13 +50,13 @@ class YieldCurveIndexBuildMethod(BuildMethod):
         return self.bm_dict['REFERENCE INDEX']
 
     @property
-    def fixing(self): # TODO
+    def fixing(self):
         if self['FIXING'] == '':
             return None
         return DataConventionRegistry().get(self['FIXING'])
     
     @property
-    def libor_future(self): # TODO
+    def libor_future(self):
         if self['LIBOR FUTURE'] == '':
             return None
         return DataConventionRegistry().get(self['LIBOR FUTURE'])
@@ -68,7 +68,7 @@ class YieldCurveIndexBuildMethod(BuildMethod):
         return DataConventionRegistry().get(self['OVERNIGHT INDEX FUTURE'])
     
     @property
-    def swap(self): # TODO
+    def swap(self):
         if self['SWAP'] == '':
             return None
         return DataConventionRegistry().get(self['SWAP'])

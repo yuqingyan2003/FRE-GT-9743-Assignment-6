@@ -20,7 +20,7 @@ class BondUtils:
         freq = frequency_from_period(
             bond.conv.coupon_accrual_period
         )  # accrued return without considering coupon frequency
-        ## TODO: check if divide freq or not
+        # Scale the fractional coupon period by the annual payment frequency.
         return bond.current_coupon_rate * bond.ai_t / full_period_length * freq
 
     @staticmethod

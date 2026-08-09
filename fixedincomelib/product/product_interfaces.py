@@ -16,7 +16,7 @@ class ProductBuilderRegistry(Registry):
         self._map[key] = value
 
 class ProductVisitor(metaclass=ABCMeta):
-    pass
+    """Marker base class for product visitors."""
 
 class Product(metaclass=ABCMeta):
     
@@ -32,15 +32,15 @@ class Product(metaclass=ABCMeta):
 
     @abstractmethod
     def serialize(self) -> dict:
-        pass
+        raise NotImplementedError("Subclasses must implement serialize().")
 
     @abstractclassmethod
     def deserialize(cls, input_dict) -> 'Product':
-        pass
+        raise NotImplementedError("Subclasses must implement deserialize().")
 
     @abstractmethod
     def accept(self, visitor: ProductVisitor):
-        pass
+        raise NotImplementedError("Subclasses must implement visitor dispatch.")
     
     @property
     def product_type(self) -> str:

@@ -81,8 +81,44 @@ class ValuationEngineProductPortfolio(ValuationEngineProduct):
         return report
 
     def create_cash_flows_report(self) -> CashflowsReport:
-        ## TODO:
-        return
+        output = CashflowsReport()
+        reports = []
+        schema = []
+
+        for engine_index, engine in enumerate(self.engines_):
+            report = engine.create_cash_flows_report()
+            if report is None:
+                continue
+            reports.append((engine_index, report))
+            for column in report.schema_:
+                if column not in schema:
+                    schema.append(column)
+
+        if not reports:
+            return output
+
+        output.schema_ = schema
+        output.content_ = []
+        leg_ids = {}
+        next_leg_id = 0
+        scalable_columns = {"NOTIONAL", "FORECASTED_AMOUNT", "PV"}
+
+        for engine_index, report in reports:
+            weight = self.weights[engine_index]
+            for row in report.content_:
+                values = dict(zip(report.schema_, row))
+                old_leg_id = values.get("LEG_ID")
+                leg_key = (engine_index, old_leg_id)
+                if leg_key not in leg_ids:
+                    leg_ids[leg_key] = next_leg_id
+                    next_leg_id += 1
+                values["LEG_ID"] = leg_ids[leg_key]
+                for column in scalable_columns:
+                    if values.get(column) is not None:
+                        values[column] *= weight
+                output.content_.append([values.get(column) for column in schema])
+
+        return output
 
 
 ValuationEngineProductRegistry().register(

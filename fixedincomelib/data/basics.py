@@ -44,15 +44,14 @@ class DataObject(ABC):
 
     @abstractmethod
     def display(self) -> pd.DataFrame:
-        pass
+        raise NotImplementedError("Subclasses must implement display().")
 
     @abstractmethod
     def serialize(self) -> dict:
-        pass
+        raise NotImplementedError("Subclasses must implement serialize().")
 
     @abstractclassmethod
     def deserialize(cls, input_dict : dict) -> "DataObject":
-        pass
-
+        raise NotImplementedError("Subclasses must implement deserialize().")
 
 
